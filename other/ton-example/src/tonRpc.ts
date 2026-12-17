@@ -1,6 +1,8 @@
 import { Buffer } from "buffer";
-import { getHttpEndpoint } from "@orbs-network/ton-access";
 import TonWeb from "tonweb";
+
+// Public testnet endpoint (rate limited without an API key; see https://toncenter.com).
+const TON_TESTNET_RPC = "https://testnet.toncenter.com/api/v2/jsonRPC";
 
 function getKeyPairFromPrivateKey(privateKey: string): { publicKey: Uint8Array; secretKey: Uint8Array } {
   const privateKeyBytes = new Uint8Array(privateKey.match(/.{1,2}/g)!.map(byte => parseInt(byte, 16)));
@@ -15,11 +17,7 @@ function getKeyPairFromPrivateKey(privateKey: string): { publicKey: Uint8Array; 
 }
 
 async function getTonWeb(): Promise<TonWeb> {
-  const rpc = await getHttpEndpoint({
-    network: "testnet",
-    protocol: "json-rpc",
-  });
-  return new TonWeb(new TonWeb.HttpProvider(rpc));
+  return new TonWeb(new TonWeb.HttpProvider(TON_TESTNET_RPC));
 }
 
 export function getChainId(): string {

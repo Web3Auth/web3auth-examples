@@ -8,7 +8,7 @@ import { hex2buf } from "@taquito/utils";
 import * as tezosCrypto from "@tezos-core-tools/crypto-utils";
 import type { IProvider } from "@web3auth/modal";
 
-const tezos = new TezosToolkit("https://rpc.tzbeta.net/");
+const tezos = new TezosToolkit("https://rpc.shadownet.teztnets.com/"); // Tezos testnet (Ghostnet has been retired)
 
 export async function getTezosKeyPair(provider: IProvider): Promise<any> {
   try {

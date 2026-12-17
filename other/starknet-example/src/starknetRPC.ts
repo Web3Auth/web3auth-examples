@@ -73,11 +73,11 @@ export async function getBalance({
   }
 
   try {
-    const contract = new Contract(
-      CONTRACT_ABI,
-      CONTRACT_ADDRESS,
-      starknetProvider
-    );
+    const contract = new Contract({
+      abi: CONTRACT_ABI,
+      address: CONTRACT_ADDRESS,
+      providerOrAccount: starknetProvider,
+    });
     const address = await getAccounts(privateKey);
     const balance = await contract.balance_of(address);
 
@@ -122,11 +122,11 @@ export async function deployAccount({
 
     console.log("✅ Calculated address:", OZcontractAddress);
 
-    const OZaccount = new Account(
-      starknetProvider,
-      OZcontractAddress,
-      validPrivateKey
-    );
+    const OZaccount = new Account({
+      provider: starknetProvider,
+      address: OZcontractAddress,
+      signer: validPrivateKey,
+    });
 
     console.log("✅ Account instance created");
 

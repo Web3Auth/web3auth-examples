@@ -26,6 +26,9 @@ import { useCallback, useEffect, useState } from "react";
 
 const WSOL_MINT = address("So11111111111111111111111111111111111111112");
 
+// sns-sdk-kit is still typed against @solana/kit 6; the RPC is wire-compatible with kit 8.
+type SnsRpc = Parameters<typeof getDomainRecords>[0]["rpc"];
+
 interface DomainRecord {
   type: string;
   content: string | null;
@@ -34,6 +37,7 @@ interface DomainRecord {
 
 export function SNS() {
   const { accounts, rpc } = useSolanaWallet();
+  const snsRpc = rpc as unknown as SnsRpc | null;
   const { signAndSendTransaction } = useSignAndSendTransaction();
   const [domainInput, setDomainInput] = useState<string>("");
   const [registrationInput, setRegistrationInput] = useState<string>("");
@@ -45,13 +49,13 @@ export function SNS() {
   const [success, setSuccess] = useState<boolean>(false);
 
   const fetchPrimaryDomain = useCallback(async () => {
-    if (!rpc || !accounts?.length) return;
+    if (!snsRpc || !accounts?.length) return;
 
     try {
       setIsLoading(true);
       setError(null);
       const { domainName } = await getPrimaryDomain({
-        rpc,
+        rpc: snsRpc,
         walletAddress: address(accounts[0]),
       });
       setPrimaryDomain(domainName ? `${domainName}.sol` : "No primary domain set");
@@ -60,7 +64,7 @@ export function SNS() {
     } finally {
       setIsLoading(false);
     }
-  }, [accounts, rpc]);
+  }, [accounts, snsRpc]);
 
   useEffect(() => {
     if (accounts?.length) {
@@ -69,7 +73,7 @@ export function SNS() {
   }, [accounts, fetchPrimaryDomain]);
 
   async function registerDomainName() {
-    if (!rpc || !accounts?.length) return;
+    if (!rpc || !snsRpc || !accounts?.length) return;
 
     if (await doesDomainExist(registrationInput)) {
       setError("Domain already exists");
@@ -103,7 +107,7 @@ export function SNS() {
 
       instructions.push(
         ...(await registerDomain({
-          rpc,
+          rpc: snsRpc,
           domain: registrationInput,
           space: 0,
           buyer,
@@ -133,12 +137,12 @@ export function SNS() {
   }
 
   async function resolveDomainName() {
-    if (!rpc || !domainInput.trim()) return;
+    if (!snsRpc || !domainInput.trim()) return;
 
     try {
       setIsLoading(true);
       setError(null);
-      const owner = await resolveDomain({ rpc, domain: domainInput.trim() });
+      const owner = await resolveDomain({ rpc: snsRpc, domain: domainInput.trim() });
       setResolvedAddress(owner);
     } catch (err) {
       setError(err instanceof Error ? err.message : "Failed to resolve domain");
@@ -149,7 +153,7 @@ export function SNS() {
   }
 
   async function fetchDomainRecords() {
-    if (!rpc || !domainInput.trim()) return;
+    if (!snsRpc || !domainInput.trim()) return;
 
     try {
       setIsLoading(true);
@@ -165,7 +169,7 @@ export function SNS() {
       const recordTypeNames = ["Discord", "Twitter", "Telegram", "GitHub", "URL"];
 
       const records = await getDomainRecords({
-        rpc,
+        rpc: snsRpc,
         domain: domainInput.trim(),
         records: [...recordsToFetch],
         options: { deserialize: true },

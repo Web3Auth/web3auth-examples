@@ -1,3 +1,4 @@
+import type { JSX } from "react";
 import Home from "./Home";
 import { XMTPProvider } from "@xmtp/react-sdk";
 import { Signer } from "ethers";

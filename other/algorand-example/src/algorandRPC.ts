@@ -2,10 +2,9 @@ import { Buffer } from "buffer";
 import algosdk from "algosdk";
 
 export const makeClient = async (): Promise<algosdk.Algodv2> => {
-  const algodToken = {
-    "x-api-key": "yay5jiXMXr88Bi8nsG1Af9E1X3JfwGOC2F7222r3",
-  };
-  const algodServer = "https://testnet-algorand.api.purestake.io/ps2";
+  // AlgoNode's public testnet endpoint requires no API token.
+  const algodToken = "";
+  const algodServer = "https://testnet-api.algonode.cloud";
   const algodPort = "";
   let algodClient = new algosdk.Algodv2(algodToken, algodServer, algodPort);
   return algodClient;

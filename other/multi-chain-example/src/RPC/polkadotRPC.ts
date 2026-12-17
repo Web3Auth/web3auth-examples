@@ -8,9 +8,9 @@ import type { IProvider } from "@web3auth/modal";
  * Makes a Polkadot API client
  */
 export async function makeClient(): Promise<any> {
-  // Rococo is a testnet in the Polkadot ecosystem
-  console.log("Establishing connection to Rococo Relay Chain RPC...");
-  const provider = new WsProvider("wss://rococo-rpc.polkadot.io"); // roccoco testnet relay chain
+  // Westend is the Polkadot testnet relay chain (Rococo has been retired)
+  console.log("Establishing connection to Westend Relay Chain RPC...");
+  const provider = new WsProvider("wss://westend-rpc.polkadot.io");
   // const provider = new WsProvider("wss://rpc.polkadot.io"); // Polkadot mainnet relay chain
   const api = await ApiPromise.create({ provider });
   const resp = await api.isReady;

@@ -20,7 +20,7 @@ export default function Home({
   onLogout,
   isContained = false,
   isConsent = false,
-}: HomeProps): JSX.Element {
+}: HomeProps): React.JSX.Element {
   const [isOpen, setIsOpen] = useState<boolean>(false);
   const [isOnNetwork, setIsOnNetwork] = useState<boolean>(false);
   const [isConnected, setIsConnected] = useState<boolean>(false);

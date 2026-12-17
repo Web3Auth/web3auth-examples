@@ -12,11 +12,11 @@
   },
   "//IMP START": "IMP START - Web3Auth Installation",
   "dependencies": {
-    "@web3auth/modal": "^11.0.2",
+    "@web3auth/modal": "^11.5.1",
     "@xmtp/react-sdk": "^6.0.0",
     "ethers": "^6.13.2",
-    "react": "^18.3.1",
-    "react-dom": "^18.3.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
     "buffer": "^6.0.3"
   },
   "//IMP END": "IMP END - Web3Auth Installation",
@@ -27,15 +27,20 @@
     "@types/minimist": "^1.2.5",
     "@types/normalize-package-data": "^2.4.4",
     "@types/parse-json": "^4.0.2",
-    "@types/react": "^18.3.3",
-    "@types/react-dom": "^18.3.0",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
     "@types/semver": "^7.5.8",
-    "@vitejs/plugin-react": "^4.3.1",
+    "@vitejs/plugin-react": "^6.3.1",
     "typescript": "^5.7.3",
-    "vite": "^5.3.5"
+    "vite": "^8.4.4"
   },
   "engines": {
-    "node": ">=22.12.0",
-    "npm": ">=10"
+    "node": ">=24.22.0",
+    "npm": ">=12"
+  },
+  "overrides": {
+    "@xmtp/react-sdk": {
+      "react": "$react"
+    }
   }
 }

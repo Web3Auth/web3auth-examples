@@ -2,7 +2,7 @@ import { Buffer } from "buffer";
 import { SigningStargateClient, StargateClient } from "@cosmjs/stargate";
 import { DirectSecp256k1Wallet, OfflineDirectSigner } from "@cosmjs/proto-signing";
 
-const rpc = "https://rpc.sentry-02.theta-testnet.polypore.xyz";
+const rpc = "https://cosmos-testnet-rpc.polkachu.com"; // Cosmos Hub "provider" testnet (the theta testnet RPCs are offline)
 
 export const getChainId = async (): Promise<string> => {
   try {
