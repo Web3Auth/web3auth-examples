@@ -4,8 +4,9 @@ import { ApiPromise, Keyring, WsProvider } from "@polkadot/api";
 import { cryptoWaitReady } from "@polkadot/util-crypto";
 
 export async function makeClient(): Promise<any> {
-  console.log("Establishing connection to Rococo Relay Chain RPC...");
-  const wsProvider = new WsProvider("wss://rococo-rpc.polkadot.io");
+  // Westend is the Polkadot testnet relay chain (Rococo has been retired).
+  console.log("Establishing connection to Westend Relay Chain RPC...");
+  const wsProvider = new WsProvider("wss://westend-rpc.polkadot.io");
   const api = await ApiPromise.create({ provider: wsProvider });
   const resp = await api.isReady;
   console.log("Polkadot RPC is ready", resp);

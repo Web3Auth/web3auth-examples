@@ -6,7 +6,7 @@ export const environment = {
   production: false,
   // Get your own Client ID from https://dashboard.web3auth.io
   // This demo value is a Sapphire Devnet project configured for localhost
-  clientId: "BHgArYmWwSeq21czpcarYh0EVq2WWOzflX-NTK-tY1-1pauPzHKRRLgpABkmYiIV_og9jAvoIxQ8L3Smrwe04Lw",
+  clientId: "BMAtt15LpfxIshlsX0fumPV99TNfJAEPkSTEbZR2KHyr2S8P-XKodZlcJaNUTbg0gYEbyJeqi-R6ssvG0yU5X1g",
 };
 
 /*

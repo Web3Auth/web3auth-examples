@@ -12,8 +12,8 @@ const clientId = import.meta.env.VITE_WEB3AUTH_CLIENT_ID;
 const chain = {
   chainNamespace: CHAIN_NAMESPACES.XRPL,
   chainId: "0x6",
-  rpcTarget: "https://testnet-ripple-node.tor.us",
-  wsTarget: "wss://s.altnet.rippletest.net",
+  rpcTarget: "https://rpc.ankr.com/xrp_testnet",
+  wsTarget: "wss://s.altnet.rippletest.net:51233",
   ticker: "XRP",
   tickerName: "XRPL",
   displayName: "xrpl testnet",

@@ -7,7 +7,7 @@ import { hex2buf } from "@taquito/utils";
 // @ts-ignore
 import * as tezosCrypto from "@tezos-core-tools/crypto-utils";
 
-const tezos = new TezosToolkit("https://rpc.tzbeta.net/");
+const tezos = new TezosToolkit("https://rpc.shadownet.teztnets.com/"); // Tezos testnet (Ghostnet has been retired)
 
 export async function getTezosKeyPair(privateKey: string): Promise<any> {
   try {

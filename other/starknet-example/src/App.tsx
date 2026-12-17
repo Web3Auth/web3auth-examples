@@ -19,8 +19,8 @@ const isProduction = process.env.NODE_ENV === "production";
 function App() {
   const starknetProvider = new RpcProvider({
     nodeUrl: isProduction
-      ? "https://starknet-mainnet.public.blastapi.io/rpc/v0_8"
-      : "https://starknet-sepolia.public.blastapi.io/rpc/v0_8",
+      ? "https://starknet-rpc.publicnode.com"
+      : "https://starknet-sepolia-rpc.publicnode.com",
   });
 
   const { connection } = useWeb3Auth();

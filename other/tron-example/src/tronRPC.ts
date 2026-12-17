@@ -62,8 +62,10 @@ export async function signAndSendTransaction(privateKey: string): Promise<string
     
     const address = tronWeb.address.fromPrivateKey(privateKey);
     
+    // Recipient must differ from the sender; this is Tron's zero address.
+    const destination = "T9yD14Nj9j7xAB4dbGeiX9h8unkKHxuWwb";
     const transaction = await tronWeb.transactionBuilder.sendTrx(
-      address,
+      destination,
       1000000,
       address
     );
