@@ -86,6 +86,7 @@ Grouped connections let multiple login methods resolve to the **same wallet addr
 | [bitcoin-example](other/bitcoin-example) | Sign Bitcoin transactions | — |
 | [cosmos-example](other/cosmos-example) | Interact with Cosmos SDK chains | — |
 | [multi-chain-example](other/multi-chain-example) | Operate Ethereum, Solana, Tezos, and Polkadot in one session | — |
+| [nano-example](other/nano-example) | Sign messages and blocks on Nano (XNO) | — |
 | [polkadot-example](other/polkadot-example) | Sign transactions on Polkadot/Substrate | — |
 | [polymesh-example](other/polymesh-example) | Interact with the Polymesh security token network | — |
 | [starknet-example](other/starknet-example) | Interact with StarkNet (Ethereum L2) | — |
